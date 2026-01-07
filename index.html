@@ -17,22 +17,66 @@
         </>
       )
     }
-    function ChatMessage (){
+    function ChatMessage ({message,sender}){
+      // const message = props.message;
+      // const sender = props.sender;
+      // const {message} =props;
+      // const {sender} =props;
+
+      /*if (sender === "robot"){
+        return (
+          <div>
+            <img src="./images/robot.png" width ="25"/>
+            {message}
+          </div>
+        )
+        }
+      */
+  
       return (
         <div>
-          hello chatbot
-          <img src="./images/user.png" width ="25"/>
+          {sender === "robot" && (<img src="./images/robot.png" width ="25"/>)}
+          {message}
+          {sender === "user" && (<img src="./images/user.png" width ="25"/>)}
         </div>
+      ) 
+    }
+    function APP (){
+      return(
+        <>
+          <p>welcome to chatbot ai </p>
+          <ChatInput/>
+          <ChatMessage 
+            sender ="user" 
+            message ="Hello Chatbot"
+          />
+          <ChatMessage 
+            sender ="robot" 
+            message = "Hello! How can i help you?"
+          />
+          <ChatMessage 
+            sender ="user" 
+            message = "flip a coin"
+          />
+          <ChatMessage 
+            sender ="robot"
+            message = "Sure! YOu got heads"
+          />
+          <ChatMessage 
+            sender ="user" 
+            message = "thank you"
+          />
+          <ChatMessage 
+            sender ="robot"
+            message = "NO problem"
+          />
+          
+        </>
       )
     }
-    const app = 
-      <>
-        <p>welcome to chatbot ai </p>
-        <ChatInput/>
-        <ChatMessage/>
-      </>
+      
     const container = document.querySelector('.js-container');
-    ReactDOM.createRoot(container).render(app);
+    ReactDOM.createRoot(container).render(<APP/>);
   </script>
 </body>
 </html>
