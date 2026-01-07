@@ -7,14 +7,23 @@
   <script src="https://unpkg.com/supersimpledev/react.js"></script>
   <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
   <script src="https://unpkg.com/supersimpledev/babel.js"></script>
-  
+
   <script type="text/babel"> 
-    const div = 
-      <div>
-        <p>hello world</p>
-      </div>
+    function ChatInput(){
+      return (
+        <>
+          <input type="text" placeholder ="Send a messsage to ChatBot" size="30"/>
+          <button>Send</button>
+        </>
+      )
+    }
+    const app = 
+      <>
+        <p>welcome to chatbot ai </p>
+        <ChatInput/>
+      </>
     const container = document.querySelector('.js-container');
-    ReactDOM.createRoot(container).render(div);
+    ReactDOM.createRoot(container).render(app);
   </script>
 </body>
 </html>
