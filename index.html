@@ -44,34 +44,40 @@
       ) 
     }
     function APP (){
+      const chatMessages = [{
+         message:"hello chatbot",
+         sender:"user"
+        },{
+          message:"Hello! How can i help you",
+          sender: "robot"
+        },{
+          message:"flop a coin",
+          sender:"user"
+        },{
+          message:"Sure! You got heads",
+          sender:"robot"
+        },{
+          message: "thank you",
+          sender:"user"
+        },{
+          message: "no problem",
+          sender: "robot"
+        }
+      ]
+       const chatMessageComponents =chatMessages.map((chatMessage,index)=>{
+        return(
+        <ChatMessage 
+        key ={index}
+          message = {chatMessage.message}
+          sender = {chatMessage.sender}
+        />
+       )
+      })
       return(
         <>
           <p>welcome to chatbot ai </p>
-          <ChatInput/>
-          <ChatMessage 
-            sender ="user" 
-            message ="Hello Chatbot"
-          />
-          <ChatMessage 
-            sender ="robot" 
-            message = "Hello! How can i help you?"
-          />
-          <ChatMessage 
-            sender ="user" 
-            message = "flip a coin"
-          />
-          <ChatMessage 
-            sender ="robot"
-            message = "Sure! YOu got heads"
-          />
-          <ChatMessage 
-            sender ="user" 
-            message = "thank you"
-          />
-          <ChatMessage 
-            sender ="robot"
-            message = "NO problem"
-          />
+          <ChatInput/>  
+         {chatMessageComponents}
           
         </>
       )
