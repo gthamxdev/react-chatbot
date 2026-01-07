@@ -17,10 +17,19 @@
         </>
       )
     }
+    function ChatMessage (){
+      return (
+        <div>
+          hello chatbot
+          <img src="./images/user.png" width ="25"/>
+        </div>
+      )
+    }
     const app = 
       <>
         <p>welcome to chatbot ai </p>
         <ChatInput/>
+        <ChatMessage/>
       </>
     const container = document.querySelector('.js-container');
     ReactDOM.createRoot(container).render(app);
