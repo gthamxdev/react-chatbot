@@ -64,20 +64,20 @@
           sender: "robot"
         }
       ]
-       const chatMessageComponents =chatMessages.map((chatMessage,index)=>{
-        return(
-        <ChatMessage 
-        key ={index}
-          message = {chatMessage.message}
-          sender = {chatMessage.sender}
-        />
-       )
-      })
+       
       return(
         <>
           <p>welcome to chatbot ai </p>
           <ChatInput/>  
-         {chatMessageComponents}
+         {chatMessages.map((chatMessage,index)=>{
+          return(  
+            <ChatMessage 
+            key ={index}
+            message = {chatMessage.message}
+            sender = {chatMessage.sender}
+          />
+       )
+      })}
           
         </>
       )
